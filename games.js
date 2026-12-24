@@ -104,6 +104,17 @@ window.PORTFOLIO_GAMES = [
     highlightVi: "Game xếp khối Casual — tinh chỉnh gameplay, hiệu ứng phản hồi và tối ưu phát hành."
   },
   {
+    title: "Roll Dice : Business Master",
+    company: "DCD Games",
+    genre: "Board / Casual",
+    downloads: "100K+",
+    icon: "https://play-lh.googleusercontent.com/MI_Zi0HLNOL9eWWd7ZhlIVJJK86al_zllUsG-CsiZ5FX6FXPxbmUhEE9917KzadFa0OPCb2BjZWqtVoNMhCPxlo=s0-br30",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.games.rolldice.billionaires&hl=en&gl=US",
+    youtubeUrl: "",
+    highlightEn: "",
+    highlightVi: ""
+  },
+  {
     title: "Gun & Dungeons",
     company: "Topebox",
     genre: "Action Roguelike",
