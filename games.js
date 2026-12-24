@@ -12,6 +12,7 @@
  * - youtubeUrl : Link YouTube Demo. Nếu không có storeUrl, bấm vào card sẽ mở YouTube.
  * - highlightEn / highlightVi : Mô tả ngắn 1 dòng (tùy chọn).
  * - featured   : Danh sách ảnh trong assets/featured/. Có trường này thì game hiện ở khu Featured đầu trang.
+ * - noRealMoney : true cho game slot, hiện dòng "không cờ bạc tiền thật, có quảng cáo".
  * ============================================================================
  */
 
@@ -25,7 +26,8 @@ window.PORTFOLIO_GAMES = [
     storeUrl: "https://play.google.com/store/apps/details?id=com.zolyzo.vegasslots&gl=us",
     youtubeUrl: "",
     highlightEn: "Team Lead — Modular subgame architecture, CDN zip-pack loading, WebSocket networking & LevelPlay.",
-    highlightVi: "Team Lead — Kiến trúc subgame dạng module, tải CDN zip-pack, WebSocket & LevelPlay."
+    highlightVi: "Team Lead — Kiến trúc subgame dạng module, tải CDN zip-pack, WebSocket & LevelPlay.",
+    noRealMoney: true
   },
   {
     title: "Jackpot Riches - Casino Slots",
@@ -37,6 +39,7 @@ window.PORTFOLIO_GAMES = [
     youtubeUrl: "",
     highlightEn: "Team Lead — Social casino slot platform, server/client sync, CDN optimization & live-ops.",
     highlightVi: "Team Lead — Nền tảng game Social Casino / Slot, đồng bộ client-server, tối ưu CDN & live-ops.",
+    noRealMoney: true,
     featured: ["assets/featured/jackpot-riches.jpg"]
   },
   {

@@ -19,7 +19,8 @@
       downloadsSuffix: "lượt tải",
       openStore: "Xem trên Store ↗",
       openYoutube: "Xem YouTube Demo ▶",
-      watchDemo: "▶ Demo"
+      watchDemo: "▶ Demo",
+      noRealMoney: "Không cờ bạc tiền thật, chỉ dùng xu ảo · Kiếm tiền bằng quảng cáo"
     },
     en: {
       badge: "Senior Unity Developer · Game Development Team Lead",
@@ -34,9 +35,14 @@
       downloadsSuffix: "downloads",
       openStore: "View on Store ↗",
       openYoutube: "Watch YouTube Demo ▶",
-      watchDemo: "▶ Demo"
+      watchDemo: "▶ Demo",
+      noRealMoney: "No real-money gambling, virtual coins only · Ad-monetized"
     }
   };
+
+  function noteHtml(game) {
+    return game.noRealMoney ? `<div class="game-note">${I18N[currentLang].noRealMoney}</div>` : "";
+  }
 
   function getInitials(title) {
     return title
@@ -89,6 +95,7 @@
               <div>
                 <h3 class="featured-title">${game.title}</h3>
                 <div class="game-meta">${meta.filter(Boolean).join(" · ")}</div>
+                ${noteHtml(game)}
               </div>
               <a class="featured-link" href="${game.storeUrl}" target="_blank" rel="noopener noreferrer">${I18N[currentLang].openStore}</a>
             </div>
@@ -145,6 +152,7 @@
         <div class="card-info">
           <div class="game-title">${game.title}</div>
           <div class="game-meta">${[game.company, game.genre].filter(Boolean).join(" · ")}</div>
+          ${noteHtml(game)}
           <div class="card-footer">
             ${downloadsHtml}
             ${primaryCta}
