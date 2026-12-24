@@ -5,63 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pham Xuan Hoang — Game Portfolio</title>
   <meta name="description" content="Shipped mobile games & interactive projects by Pham Xuan Hoang — Senior Unity Developer & Game Development Team Lead." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
-
   <header class="hero">
-    <div class="container hero-inner">
+    <div class="container">
       <div class="hero-top-bar">
-        <span class="status-pill">
-          <span class="status-dot"></span>
-          <span data-i18n="badge">Senior Unity Developer · Game Development Team Lead</span>
-        </span>
+        <span class="hero-role" data-i18n="badge">Senior Unity Developer · Game Development Team Lead</span>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="vi">VI</button>
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
         </div>
       </div>
 
-      <img class="hero-avatar" src="assets/avatar.jpg" alt="Pham Xuan Hoang" width="220" height="220" />
-      <h1 class="hero-title">PHẠM XUÂN HOÀNG</h1>
-      <p class="hero-subtitle" data-i18n="subtitle">A curated showcase of commercial mobile games &amp; interactive projects shipped across 8+ years at DCD Games, Topebox, and Gameloft.</p>
+      <div class="hero-body">
+        <div class="hero-text">
+          <h1 class="hero-title">PHẠM XUÂN HOÀNG</h1>
+          <p class="hero-subtitle" data-i18n="subtitle">A curated showcase of commercial mobile games &amp; interactive projects shipped across 8+ years at DCD Games, Topebox, and Gameloft.</p>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/ph%E1%BA%A1m-ho%C3%A0ng-5b8963253/" target="_blank" rel="noopener">
-          LinkedIn ↗
-        </a>
-        <a class="btn btn-secondary" href="mailto:hoang96work@gmail.com">
-          hoang96work@gmail.com
-        </a>
-      </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/ph%E1%BA%A1m-ho%C3%A0ng-5b8963253/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-text" href="mailto:hoang96work@gmail.com">hoang96work@gmail.com</a>
+          </div>
 
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-value" id="stat-games">0</div>
-          <div class="stat-label" data-i18n="statGames">Shipped Titles &amp; Projects</div>
+          <div class="stats-bar">
+            <div>
+              <div class="stat-value" id="stat-games">0</div>
+              <div class="stat-label" data-i18n="statGames">Shipped Titles &amp; Projects</div>
+            </div>
+            <div>
+              <div class="stat-value">8+</div>
+              <div class="stat-label" data-i18n="statYears">Years Experience</div>
+            </div>
+            <div>
+              <div class="stat-value">3</div>
+              <div class="stat-label" data-i18n="statStudios">Game Studios</div>
+            </div>
+          </div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">8+</div>
-          <div class="stat-label" data-i18n="statYears">Years Experience</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">3</div>
-          <div class="stat-label" data-i18n="statStudios">Game Studios</div>
-        </div>
+        <img class="hero-photo" src="assets/avatar.jpg" alt="Pham Xuan Hoang" width="620" height="620" />
       </div>
     </div>
   </header>
 
   <main class="container main-content">
+    <h2 class="section-title" data-i18n="featured">Featured</h2>
+    <section class="featured-grid" id="featured-grid">
+      <!-- Featured games rendered by app.js -->
+    </section>
+
     <div class="toolbar">
+      <h2 class="section-title" data-i18n="moreGames">More games</h2>
       <div class="filter-group" id="filter-group">
         <!-- Populated dynamically -->
-      </div>
-      <div class="legend">
-        <span class="legend-item"><span class="legend-dot store"></span> <span data-i18n="legendStore">Opens Store Page</span></span>
-        <span class="legend-item"><span class="legend-dot youtube"></span> <span data-i18n="legendYoutube">Opens YouTube Demo</span></span>
       </div>
     </div>
 
@@ -71,10 +70,7 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Pham Xuan Hoang · Unity Game Developer Portfolio</span>
-      <span class="footer-note" data-i18n="footerNote">Click any game card to open its Store page or YouTube Demo video.</span>
-    </div>
+    <div class="container">© 2026 Pham Xuan Hoang · Unity Game Developer Portfolio</div>
   </footer>
 
   <script src="games.js"></script>

@@ -1,5 +1,7 @@
 (() => {
   const games = window.PORTFOLIO_GAMES || [];
+  const featuredGames = games.filter((g) => g.featured);
+  const moreGames = games.filter((g) => !g.featured);
   let currentLang = "en";
   let currentFilter = "ALL";
 
@@ -11,10 +13,9 @@
       statGames: "Tựa game & Dự án",
       statYears: "Năm kinh nghiệm",
       statStudios: "Game Studios",
-      legendStore: "Mở trên Store",
-      legendYoutube: "Xem YouTube Demo",
-      footerNote: "Bấm vào từng game để mở trực tiếp trang Store hoặc video YouTube Demo.",
       all: "Tất cả",
+      featured: "Game nổi bật",
+      moreGames: "Các game khác",
       downloadsSuffix: "lượt tải",
       openStore: "Xem trên Store ↗",
       openYoutube: "Xem YouTube Demo ▶",
@@ -27,10 +28,9 @@
       statGames: "Shipped Titles & Projects",
       statYears: "Years Experience",
       statStudios: "Game Studios",
-      legendStore: "Opens Store Page",
-      legendYoutube: "Opens YouTube Demo",
-      footerNote: "Click any game card to open its Store page or YouTube Demo video.",
       all: "All",
+      featured: "Featured",
+      moreGames: "More games",
       downloadsSuffix: "downloads",
       openStore: "View on Store ↗",
       openYoutube: "Watch YouTube Demo ▶",
@@ -58,7 +58,7 @@
 
   function renderFilters() {
     const group = document.getElementById("filter-group");
-    const companies = ["ALL", ...new Set(games.map((g) => g.company).filter(Boolean))];
+    const companies = ["ALL", ...new Set(moreGames.map((g) => g.company).filter(Boolean))];
     group.innerHTML = "";
 
     companies.forEach((company) => {
@@ -75,12 +75,34 @@
     });
   }
 
+  function renderFeatured() {
+    document.getElementById("featured-grid").innerHTML = featuredGames
+      .map((game) => {
+        const downloads = formatDownloads(game.downloads, currentLang);
+        const meta = [game.company, game.genre, downloads && `<span class="downloads">${downloads}</span>`];
+        return `
+          <article class="featured-game">
+            <div class="featured-media">
+              ${game.featured.map((src) => `<img src="${src}" alt="${game.title} gameplay" />`).join("")}
+            </div>
+            <div class="featured-info">
+              <div>
+                <h3 class="featured-title">${game.title}</h3>
+                <div class="game-meta">${meta.filter(Boolean).join(" · ")}</div>
+              </div>
+              <a class="featured-link" href="${game.storeUrl}" target="_blank" rel="noopener noreferrer">${I18N[currentLang].openStore}</a>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
   function renderGames() {
     const grid = document.getElementById("games-grid");
     const filtered =
       currentFilter === "ALL"
-        ? games
-        : games.filter((g) => g.company === currentFilter);
+        ? moreGames
+        : moreGames.filter((g) => g.company === currentFilter);
 
     grid.innerHTML = "";
 
@@ -106,12 +128,12 @@
       const downloadsText = formatDownloads(game.downloads, currentLang);
       const isDownloadCount = /^[0-9.,]+[KMBkmb+]+$/.test((game.downloads || "").trim());
       const downloadsHtml = downloadsText
-        ? `<div class="downloads-badge">${isDownloadCount ? "⬇ " : ""}${downloadsText}</div>`
+        ? `<span class="downloads">${isDownloadCount ? "⬇ " : ""}${downloadsText}</span>`
         : "";
 
       const primaryCta = hasStore
-        ? `<span class="cta-badge cta-store">${I18N[currentLang].openStore}</span>`
-        : `<span class="cta-badge cta-youtube">${I18N[currentLang].openYoutube}</span>`;
+        ? `<span class="cta">${I18N[currentLang].openStore}</span>`
+        : `<span class="cta">${I18N[currentLang].openYoutube}</span>`;
 
       const secondaryDemo =
         hasStore && hasYoutube
@@ -119,20 +141,15 @@
           : "";
 
       card.innerHTML = `
-        <div class="card-top">
-          <div class="game-icon-wrap">${iconHtml}</div>
-          <div class="card-info">
-            <div class="game-title">${game.title}</div>
-            <div class="game-meta">
-              <span class="tag tag-company">${game.company}</span>
-              ${game.genre ? `<span class="tag">${game.genre}</span>` : ""}
-            </div>
+        <div class="game-icon-wrap">${iconHtml}</div>
+        <div class="card-info">
+          <div class="game-title">${game.title}</div>
+          <div class="game-meta">${[game.company, game.genre].filter(Boolean).join(" · ")}</div>
+          <div class="card-footer">
             ${downloadsHtml}
+            ${primaryCta}
+            ${secondaryDemo}
           </div>
-        </div>
-        <div class="card-footer">
-          ${primaryCta}
-          ${secondaryDemo}
         </div>
       `;
 
@@ -165,6 +182,7 @@
       btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
     });
 
+    renderFeatured();
     renderFilters();
     renderGames();
   }

@@ -11,6 +11,7 @@
  * - storeUrl   : Link Google Play / App Store. Nếu có, bấm vào card sẽ mở Store.
  * - youtubeUrl : Link YouTube Demo. Nếu không có storeUrl, bấm vào card sẽ mở YouTube.
  * - highlightEn / highlightVi : Mô tả ngắn 1 dòng (tùy chọn).
+ * - featured   : Danh sách ảnh trong assets/featured/. Có trường này thì game hiện ở khu Featured đầu trang.
  * ============================================================================
  */
 
@@ -35,7 +36,8 @@ window.PORTFOLIO_GAMES = [
     storeUrl: "https://play.google.com/store/apps/details?id=com.eg.jackpot.riches.slot&gl=us",
     youtubeUrl: "",
     highlightEn: "Team Lead — Social casino slot platform, server/client sync, CDN optimization & live-ops.",
-    highlightVi: "Team Lead — Nền tảng game Social Casino / Slot, đồng bộ client-server, tối ưu CDN & live-ops."
+    highlightVi: "Team Lead — Nền tảng game Social Casino / Slot, đồng bộ client-server, tối ưu CDN & live-ops.",
+    featured: ["assets/featured/jackpot-riches.jpg"]
   },
   {
     title: "Riches Bingo Jackpot",
@@ -68,7 +70,8 @@ window.PORTFOLIO_GAMES = [
     storeUrl: "https://play.google.com/store/apps/details?id=game.bhr.brawl.hunter",
     youtubeUrl: "",
     highlightEn: "Team Lead — Action hybrid-casual combat, performance tuning & gameplay polish.",
-    highlightVi: "Team Lead — Game hành động Hybrid-Casual, tối ưu hiệu năng và cải thiện gameplay."
+    highlightVi: "Team Lead — Game hành động Hybrid-Casual, tối ưu hiệu năng và cải thiện gameplay.",
+    featured: ["assets/featured/brawl-hunter-1.jpg", "assets/featured/brawl-hunter-2.jpg", "assets/featured/brawl-hunter-3.jpg"]
   },
   {
     title: "Cyber Jump",
@@ -123,7 +126,8 @@ window.PORTFOLIO_GAMES = [
     storeUrl: "https://apps.apple.com/vn/app/gun-dungeons/id1580536707?l=vi",
     youtubeUrl: "",
     highlightEn: "Modular player/weapon systems, Behavior Tree AI, Addressables & custom designer tools.",
-    highlightVi: "Hệ thống nhân vật/vũ khí dạng module, AI Behavior Tree, Addressables & công cụ cho Designer."
+    highlightVi: "Hệ thống nhân vật/vũ khí dạng module, AI Behavior Tree, Addressables & công cụ cho Designer.",
+    featured: ["assets/featured/gun-dungeons-1.jpg", "assets/featured/gun-dungeons-2.jpg", "assets/featured/gun-dungeons-3.jpg"]
   },
   {
     title: "Titan Hunters",
@@ -141,7 +145,7 @@ window.PORTFOLIO_GAMES = [
     company: "Topebox",
     genre: "Endless Runner",
     downloads: "",
-    icon: "https://i.ytimg.com/vi/r-GXyKqmTr0/hqdefault.jpg",
+    icon: "https://i.ytimg.com/vi/r-GXyKqmTr0/mqdefault.jpg",
     storeUrl: "",
     youtubeUrl: "https://www.youtube.com/watch?v=r-GXyKqmTr0",
     highlightEn: "Core gameplay features, performance optimization & visual polish.",
@@ -152,7 +156,7 @@ window.PORTFOLIO_GAMES = [
     company: "Topebox",
     genre: "Action Survival",
     downloads: "",
-    icon: "https://i.ytimg.com/vi/8nchhZr0Y4w/hqdefault.jpg",
+    icon: "https://i.ytimg.com/vi/8nchhZr0Y4w/mqdefault.jpg",
     storeUrl: "",
     youtubeUrl: "https://www.youtube.com/watch?v=8nchhZr0Y4w",
     highlightEn: "Core combat systems, particle/animation polish & mobile optimization.",
@@ -162,9 +166,9 @@ window.PORTFOLIO_GAMES = [
     title: "Politaire",
     company: "Topebox",
     genre: "Casual / Card",
-    downloads: "App Store · ★ 4.3",
+    downloads: "App Store · ★ 4.5",
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple122/v4/fc/07/24/fc0724a2-c3e4-06da-b73e-232ee652861a/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg",
-    storeUrl: "https://apps.apple.com/vn/app/politaire/id1117343578",
+    storeUrl: "https://apps.apple.com/us/app/politaire/id1117343578",
     youtubeUrl: "",
     highlightEn: "Clean modular card gameplay architecture and UI polish.",
     highlightVi: "Kiến trúc game bài gọn gàng dạng module và hoàn thiện UI."
@@ -174,7 +178,7 @@ window.PORTFOLIO_GAMES = [
     company: "Topebox",
     genre: "Arcade / Casual",
     downloads: "",
-    icon: "https://i.ytimg.com/vi/hamYCcys6SQ/hqdefault.jpg",
+    icon: "https://i.ytimg.com/vi/hamYCcys6SQ/mqdefault.jpg",
     storeUrl: "",
     youtubeUrl: "https://www.youtube.com/watch?v=hamYCcys6SQ",
     highlightEn: "Shop, gacha, daily missions/rewards, Spine 2D & object pooling.",

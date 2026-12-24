@@ -3,6 +3,7 @@
 Trang web tổng hợp danh sách game thương mại & dự án tiêu biểu của **Phạm Xuân Hoàng** (Senior Unity Developer & Game Development Team Lead).
 
 ## Tính năng
+- Khu **Featured** ở đầu trang cho các game có trường `featured` trong `games.js` (ảnh nằm trong `assets/featured/`).
 - Hiển thị **Icon game**, **Tên game**, **Studio**, **Thể loại**, **Lượt tải**.
 - Bấm vào từng game sẽ tự động mở **link Store** (Google Play / App Store). Nếu không có link Store sẽ tự động mở **link YouTube Demo**.
 - Hỗ trợ lọc theo Studio (`DCD Games`, `Topebox`, `Gameloft`) và chuyển đổi ngôn ngữ **VI / EN**.
