@@ -1,6 +1,6 @@
 (() => {
   const games = window.PORTFOLIO_GAMES || [];
-  let currentLang = "vi";
+  let currentLang = "en";
   let currentFilter = "ALL";
 
   const I18N = {
