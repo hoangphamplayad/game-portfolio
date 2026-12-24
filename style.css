@@ -125,6 +125,15 @@ body {
   color: #042f2e;
 }
 
+.hero-avatar {
+  float: right;
+  width: 220px;
+  height: 220px;
+  margin-left: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+
 .hero-title {
   font-size: clamp(1.9rem, 3.8vw, 2.7rem);
   font-weight: 800;
@@ -455,6 +464,13 @@ body {
 }
 
 @media (max-width: 640px) {
+  .hero-avatar {
+    float: none;
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 0 0 12px;
+  }
   .stats-bar {
     grid-template-columns: repeat(3, 1fr);
   }
