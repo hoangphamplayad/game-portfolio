@@ -20,7 +20,8 @@
       openStore: "Xem trên Store ↗",
       openYoutube: "Xem YouTube Demo ▶",
       watchDemo: "▶ Demo",
-      noRealMoney: "Không cờ bạc tiền thật, chỉ dùng xu ảo · Kiếm tiền bằng quảng cáo"
+      noRealMoney: "Không cờ bạc tiền thật, chỉ dùng xu ảo · Kiếm tiền bằng quảng cáo",
+      privacy: "Trang này ghi nhận lượt truy cập (địa chỉ IP, vị trí ước lượng, thiết bị, nguồn truy cập)."
     },
     en: {
       badge: "Senior Unity Developer · Game Development Team Lead",
@@ -36,7 +37,8 @@
       openStore: "View on Store ↗",
       openYoutube: "Watch YouTube Demo ▶",
       watchDemo: "▶ Demo",
-      noRealMoney: "No real-money gambling, virtual coins only · Ad-monetized"
+      noRealMoney: "No real-money gambling, virtual coins only · Ad-monetized",
+      privacy: "This site logs visits (IP address, approximate location, device, referrer)."
     }
   };
 
@@ -203,4 +205,11 @@
   });
 
   applyLanguage(currentLang);
+
+  // Notify the owner once per tab; the hostname check keeps local previews silent
+  if (location.hostname === "hoangphamplayad.github.io" && !sessionStorage.getItem("visited")) {
+    sessionStorage.setItem("visited", "1");
+    const ref = new URLSearchParams(location.search).get("ref");
+    navigator.sendBeacon("https://portfolio-visit.hoang96work.workers.dev/", ref || document.referrer);
+  }
 })();
